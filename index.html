@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient 2026 – 跨入主权AI的新纪元</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --gradient-secondary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-accent: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-dark: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0f;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--gradient-dark);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 2rem;
+            max-width: 1200px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, #f093fb 50%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-width: 100px;
+        }
+
+        .countdown-number {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #countdown h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, #f093fb 50%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-align: center;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        #countdown p {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 600;
+            text-align: center;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        @keyframes glow {
+            from {
+                filter: brightness(1);
+            }
+            to {
+                filter: brightness(1.2);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Timeline Section */
+        .review-section {
+            background: linear-gradient(180deg, #0a0a0f 0%, #1a0a2e 100%);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-primary);
+            opacity: 0.3;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transition: all 0.6s ease;
+            width: 50%;
+            padding: 0 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 3rem;
+            transform: translateX(-30px);
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 3rem;
+            transform: translateX(30px);
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(odd).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: 4px solid #0a0a0f;
+            box-shadow: 0 0 20px rgba(118, 75, 162, 0.6);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -12px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -12px;
+        }
+
+        .timeline-month {
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(79, 172, 254, 0.2);
+            border-radius: 20px;
+            border: 1px solid rgba(79, 172, 254, 0.4);
+        }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(118, 75, 162, 0.3);
+            border-color: rgba(118, 75, 162, 0.5);
+        }
+
+        .timeline-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .timeline-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-card-title {
+            justify-content: flex-end;
+        }
+
+        .timeline-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 10px rgba(118, 75, 162, 0.8));
+            display: inline-block;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .timeline-card-content {
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .timeline-card-content br {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 2026 Outlook Section */
+        .outlook-section {
+            background: linear-gradient(180deg, #1a0a2e 0%, #0a0a0f 100%);
+        }
+
+        .outlook-subtitle {
+            text-align: center;
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            margin-top: -2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .outlook-list {
+            list-style: none;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .outlook-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            margin-bottom: 0;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .outlook-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .outlook-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(118, 75, 162, 0.3);
+            border-color: rgba(118, 75, 162, 0.5);
+        }
+
+        .outlook-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .outlook-item-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .outlook-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(118, 75, 162, 0.6));
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .outlook-item-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .outlook-item-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-left: 3.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient-dark);
+            text-align: center;
+        }
+
+        .cta-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-button {
+            padding: 1.5rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 15px;
+            background: var(--gradient-primary);
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 80px;
+        }
+
+        .cta-button-tutorial {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #f093fb 100%);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(250, 112, 154, 0.5);
+            grid-column: 1 / -1;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.5);
+        }
+
+        .cta-button-tutorial:hover {
+            box-shadow: 0 10px 30px rgba(250, 112, 154, 0.7);
+            transform: translateY(-3px);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .disclaimer {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .countdown {
+                gap: 1rem;
+            }
+
+            .countdown-item {
+                padding: 1rem 1.5rem;
+                min-width: 80px;
+            }
+
+            .timeline::before {
+                left: 20px;
+                transform: translateX(0);
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding-left: 60px !important;
+                padding-right: 1rem !important;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                transform: translateX(-30px);
+            }
+
+            .timeline-item.visible {
+                transform: translateX(0) !important;
+            }
+
+            .timeline-dot {
+                left: 8px !important;
+                right: auto !important;
+                width: 20px;
+                height: 20px;
+            }
+
+            .timeline-month {
+                margin-bottom: 0.5rem;
+                display: inline-block;
+            }
+
+            .timeline-card {
+                padding: 1.5rem;
+            }
+
+            .timeline-card-title {
+                justify-content: flex-start !important;
+            }
+
+            .outlook-subtitle {
+                margin-top: -1rem;
+                margin-bottom: 2rem;
+                font-size: 1rem;
+            }
+
+            .outlook-item {
+                padding: 1.5rem;
+            }
+
+            .outlook-item-header {
+                flex-direction: row;
+                align-items: center;
+                gap: 0.8rem;
+            }
+
+            .outlook-icon {
+                font-size: 2rem;
+                flex-shrink: 0;
+            }
+
+            .outlook-item-title {
+                font-size: 1.2rem;
+                line-height: 1.4;
+            }
+
+            .outlook-item-content {
+                margin-left: 0;
+                margin-top: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .cta-buttons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button-tutorial {
+                grid-column: 1;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <canvas id="canvas"></canvas>
+        <div class="hero-content">
+            <h1>Gradient 2026</h1>
+            <p class="subtitle">Think Open, Build Open – 主权AI的新年<br>Think Open, Build Open – Sovereign AI's New Year</p>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days / 天</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours / 小时</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes / 分钟</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds / 秒</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- 2025 Review Timeline Section -->
+    <section class="review-section" id="review">
+        <div class="container">
+            <h2 class="section-title">2025 Gradient Timeline / 2025 Gradient 时间线</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-month">Jan-Mar</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">🚀</span>
+                            Early Development & Internal Testing
+                        </h3>
+                        <p class="timeline-card-content">
+                            Parallax早期开发与内部测试，奠定分布式推理基础<br>
+                            Parallax early development and internal testing, laying the foundation for distributed inference
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">Apr-Jun</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">💻</span>
+                            Parallax Beta Release
+                        </h3>
+                        <p class="timeline-card-content">
+                            Parallax beta发布，支持Apple Silicon和NVIDIA GPU异构集群<br>
+                            Parallax beta release with support for Apple Silicon and NVIDIA GPU heterogeneous clusters
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">Jul-Aug</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">☁️</span>
+                            Gradient Cloud Launch
+                        </h3>
+                        <p class="timeline-card-content">
+                            Gradient Cloud上线，提供生产级低成本推理，支持更多前沿模型<br>
+                            Gradient Cloud launch, providing production-grade low-cost inference with support for more cutting-edge models
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">Sep</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">⭐</span>
+                            Parallax Open Source
+                        </h3>
+                        <p class="timeline-card-content">
+                            Parallax正式开源，快速积累社区贡献<br>
+                            Parallax officially open sourced, rapidly accumulating community contributions
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">Oct</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">🏆</span>
+                            "Build your own AI Lab" Competition
+                        </h3>
+                        <p class="timeline-card-content">
+                            "Build your own AI Lab" 竞赛启动，社区构建各种本地AI应用和集群<br>
+                            "Build your own AI Lab" competition launched, community building various local AI applications and clusters
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">Nov</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">🔥</span>
+                            1000+ GitHub Stars
+                        </h3>
+                        <p class="timeline-card-content">
+                            Parallax GitHub突破1000 stars，竞赛提交火热<br>
+                            Parallax GitHub exceeds 1000 stars, competition submissions heating up
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-month">Dec</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <h3 class="timeline-card-title">
+                            <span class="timeline-icon">🎉</span>
+                            December Highlights
+                        </h3>
+                        <p class="timeline-card-content">
+                            • x402 hackathon圆满结束，多项目获奖<br>
+                            • DeAI生态spotlight，OIS（Open Intelligence Stack）获认可<br>
+                            • Gradient AI Afterglow线下活动<br>
+                            • NeurIPS展示SEDM多代理研究<br>
+                            • "Build your own AI Lab" 竞赛获奖公布<br>
+                            • Gradmas社区艺术活动<br>
+                            • 与MyShell & AWE Network战略合作<br>
+                            • Parallax支持GLM-4.7等新模型<br><br>
+                            December packed with achievements: x402 hackathon success, DeAI ecosystem spotlight on OIS, offline events, NeurIPS research presentation, competition winners, community art, strategic partnerships, and new model support
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2026 Outlook Section -->
+    <section class="outlook-section" id="outlook">
+        <div class="container">
+            <h2 class="section-title">2026 – Distributed Thinking Takes Over<br>2026：分布式思维时代到来</h2>
+            <p class="outlook-subtitle">Think Open, Build Open – The era of living, distributed intelligence begins.<br>Think Open, Build Open – 活着的分布式智能时代开始了</p>
+            <ul class="outlook-list">
+                <li class="outlook-item">
+                    <div class="outlook-item-header">
+                        <span class="outlook-icon">🚀</span>
+                        <h3 class="outlook-item-title">Multi-Agent Systems Go Live</h3>
+                    </div>
+                    <p class="outlook-item-content">
+                        Parallax unlocks powerful multi-agent workflows: verification, collaboration, and autonomous swarms running distributed across your devices.<br>
+                        Parallax解锁强大的多代理工作流：验证、协作和自主群组在您的设备上分布式运行。
+                    </p>
+                </li>
+                <li class="outlook-item">
+                    <div class="outlook-item-header">
+                        <span class="outlook-icon">🧠</span>
+                        <h3 class="outlook-item-title">Echo: Distributed Training & RL</h3>
+                    </div>
+                    <p class="outlook-item-content">
+                        Echo framework matures – decoupled reinforcement learning across global networks, enabling continuous adaptation without centralized clouds.<br>
+                        Echo框架成熟——在全球网络上的解耦强化学习，无需集中式云即可实现持续适应。
+                    </p>
+                </li>
+                <li class="outlook-item">
+                    <div class="outlook-item-header">
+                        <span class="outlook-icon">🌐</span>
+                        <h3 class="outlook-item-title">Lattica Evolves into Global Mesh</h3>
+                    </div>
+                    <p class="outlook-item-content">
+                        Peer-to-peer networking scales to millions of nodes: sovereign, resilient, and truly decentralized intelligence.<br>
+                        点对点网络扩展到数百万节点：主权、弹性且真正去中心化的智能。
+                    </p>
+                </li>
+                <li class="outlook-item">
+                    <div class="outlook-item-header">
+                        <span class="outlook-icon">🔒</span>
+                        <h3 class="outlook-item-title">Verification & Privacy Primitives</h3>
+                    </div>
+                    <p class="outlook-item-content">
+                        Built-in tools for verifiable inference and private AI: prove what your model does without revealing data.<br>
+                        可验证推理和私有AI的内置工具：证明模型功能而无需泄露数据。
+                    </p>
+                </li>
+                <li class="outlook-item">
+                    <div class="outlook-item-header">
+                        <span class="outlook-icon">💥</span>
+                        <h3 class="outlook-item-title">Open Intelligence Explodes</h3>
+                    </div>
+                    <p class="outlook-item-content">
+                        More models, modalities, and community-built agents – intelligence owned and evolved by everyone.<br>
+                        更多模型、模态和社区构建的代理——由所有人拥有和演进的智能。
+                    </p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <p class="cta-text">在新的一年，用Parallax跑属于自己的AI！<br>In the new year, run your own AI with Parallax!</p>
+            <div class="cta-buttons-grid">
+                <a href="https://gradient.network" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    <span>Gradient Website / 官网</span>
+                </a>
+                <a href="https://github.com/GradientHQ" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    <span>GitHub</span>
+                </a>
+                <a href="https://x.com/Gradient_HQ" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    <span>X Account / X账号</span>
+                </a>
+                <a href="https://x.com/mm312585131830/status/1992929289675931684?s=20
+
+                " target="_blank" rel="noopener noreferrer" class="cta-button cta-button-tutorial">
+                    <span>自己搭建Parallax教程 / Build Parallax Tutorial</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            Made with ❤️ for Gradient Community<br>
+            2025.12.31 24:00 Release
+        </div>
+        <div class="disclaimer">A fan-made page, not official.</div>
+    </footer>
+
+    <script>
+        // Canvas Particle System for Fireworks (Lightweight)
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = (Math.random() - 0.5) * 3;
+                this.life = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.size = Math.random() * 2.5 + 1;
+                this.hue = Math.random() * 60 + 240;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.04;
+                this.life -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = `hsl(${this.hue}, 100%, 60%)`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        let particles = [];
+        const maxParticles = 80;
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height * 0.5;
+            const count = Math.random() * 15 + 8;
+            
+            for (let i = 0; i < count && particles.length < maxParticles; i++) {
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+
+                if (particles[i].life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (Math.random() < 0.04 && particles.length < maxParticles * 0.7) {
+                createFirework();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        animate();
+
+        // Countdown Timer (Beijing Time - UTC+8)
+        let timer;
+        function updateCountdown() {
+            const now = new Date();
+            const beijingOffset = 8 * 60;
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const beijingTime = new Date(utc + (beijingOffset * 60000));
+            
+            const target = new Date('2026-01-01T00:00:00+08:00');
+            const difference = target - beijingTime;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<h1>Happy New Year 2026!</h1><p>Distributed Thinking Takes Over ✨</p>";
+                // 这里可能有 launchFireworks(); 或 confetti();
+            }
+        }
+
+        updateCountdown();
+        timer = setInterval(updateCountdown, 1000);
+
+        // Timeline Scroll Animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
+
